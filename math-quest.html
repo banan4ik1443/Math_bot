@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Математический тест</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}]})"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Roboto:wght@400;500;700&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0d0f1a;--surface:#14172b;--card:#1a1e33;--border:#252a45;
+    --accent:#3b82f6;--gold:#ffc94d;--green:#4ade80;--red:#f87171;
+    --text:#e8eaf6;--muted:#6b7280;--radius:16px;
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Roboto',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+
+  /* шапка сайта */
+  header{width:100%;background:var(--surface);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10;}
+  .logo{font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;color:var(--text);white-space:nowrap;}
+  .header-sub{color:var(--muted);font-size:12px;font-weight:500;}
+  .spacer{flex:1;}
+  .score-badge{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--gold);}
+  .stars-badge{background:var(--card);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;color:var(--gold);display:flex;align-items:center;gap:4px;}
+  .trophy-btn{background:var(--card);border:1px solid rgba(255,201,77,.35);border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;color:var(--gold);font-family:'Roboto',sans-serif;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;white-space:nowrap;}
+  .trophy-btn:hover{border-color:var(--gold);background:rgba(255,201,77,.1);transform:translateY(-1px);}
+  .header-menu-btn{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:6px 14px;color:var(--muted);font-family:'Roboto',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s;white-space:nowrap;}
+  .header-menu-btn:hover{border-color:var(--accent);color:var(--text);}
+
+  @media(max-width:380px){
+    header{padding:12px 14px;gap:8px;}
+    .logo{font-size:14px;}
+    .header-sub{font-size:11px;}
+    .trophy-btn,.score-badge{font-size:12px;padding:5px 10px;}
+    .header-menu-btn{font-size:11px;padding:5px 10px;}
+  }
+
+  main{width:100%;max-width:720px;padding:28px 18px 60px;}
+
+  /* главное меню */
+  .menu-eyebrow{text-align:center;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+  .menu-title{font-family:'Nunito',sans-serif;font-size:24px;font-weight:900;color:var(--text);text-align:center;margin-bottom:6px;}
+  .menu-desc{text-align:center;color:var(--muted);font-size:13px;margin-bottom:32px;}
+  .menu-section-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+  .mode-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:24px;}
+  @media(max-width:520px){.mode-grid{grid-template-columns:1fr;}}
+  .mode-btn{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:12px 10px;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;text-align:center;}
+  .mode-btn:hover{border-color:var(--accent);background:rgba(59,130,246,.07);transform:translateY(-2px);}
+  .mode-btn .micon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.06);font-size:18px;margin-bottom:6px;}
+  .mode-btn .mname{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;color:var(--text);line-height:1.25;}
+  .mode-btn .mpts{font-size:10px;color:var(--gold);margin-top:4px;font-weight:600;}
+  .ref-btn{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:16px 20px;cursor:pointer;transition:border-color .15s,background .15s;display:flex;align-items:center;gap:14px;}
+  .ref-btn:hover{border-color:var(--accent);background:rgba(59,130,246,.07);}
+  .ref-btn .ricon{font-size:26px;}
+  .ref-btn .rtext .rtitle{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--text);}
+  .ref-btn .rtext .rdesc{font-size:12px;color:var(--muted);margin-top:3px;}
+  .ref-btn .rarrow{margin-left:auto;color:var(--muted);font-size:18px;}
+
+  /* справочник */
+  .ref-back{display:inline-flex;align-items:center;gap:8px;background:none;border:none;color:var(--muted);font-family:'Roboto',sans-serif;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:20px;padding:0;}
+  .ref-back:hover{color:var(--text);}
+  .ref-title{font-family:'Nunito',sans-serif;font-size:20px;font-weight:900;color:var(--text);margin-bottom:20px;}
+  .ref-block{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:16px;}
+  .ref-block-title{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .ref-row{display:flex;align-items:flex-start;gap:14px;padding:10px 0;border-bottom:1px solid var(--border);}
+  .ref-row:last-child{border-bottom:none;padding-bottom:0;}
+  .ref-formula{min-width:160px;font-size:15px;color:var(--gold);}
+  .ref-formula .katex{font-size:15px;}
+  .ref-desc{font-size:13px;color:var(--muted);line-height:1.5;padding-top:2px;}
+
+  /* прогресс бар */
+  .progress-wrap{margin-bottom:24px;}
+  .progress-info{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:7px;}
+  .progress-bar{height:5px;background:var(--border);border-radius:999px;overflow:hidden;}
+  .progress-fill{height:100%;background:var(--accent);border-radius:999px;transition:width .5s ease;}
+  .topic-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px;}
+
+  /* вопрос */
+  .question-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,0,0,.22);animation:fadeUp .3s ease both;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .question-number{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;}
+  .question-text{font-family:'Nunito',sans-serif;font-size:15px;font-weight:700;line-height:1.65;}
+  .question-text .katex{font-size:16px;}
+
+  /* варианты ответов */
+  .answers{display:grid;gap:9px;margin-bottom:18px;}
+  .answer-btn{background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:14px 18px;color:var(--text);font-family:'Roboto',sans-serif;font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;display:flex;align-items:center;gap:13px;animation:fadeUp .3s ease both;}
+  .answer-btn:nth-child(1){animation-delay:.04s}
+  .answer-btn:nth-child(2){animation-delay:.08s}
+  .answer-btn:nth-child(3){animation-delay:.12s}
+  .answer-btn:nth-child(4){animation-delay:.16s}
+  .answer-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(59,130,246,.08);transform:translateX(3px);}
+  .answer-btn .letter{width:28px;height:28px;border-radius:7px;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;transition:background .15s;}
+  .answer-btn .ans-text .katex{font-size:14px;}
+  .answer-btn.correct{border-color:var(--green);background:rgba(74,222,128,.08);}
+  .answer-btn.correct .letter{background:var(--green);color:#0d0f1a;}
+  .answer-btn.wrong{border-color:var(--red);background:rgba(248,113,113,.08);}
+  .answer-btn.wrong .letter{background:var(--red);color:#0d0f1a;}
+  .answer-btn:disabled{cursor:not-allowed;}
+
+  /* правильно/неправильно */
+  .feedback{border-radius:12px;padding:14px 18px;font-size:13px;font-weight:500;line-height:1.6;margin-bottom:18px;display:none;animation:fadeUp .2s ease;}
+  .feedback.correct-fb{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.25);color:var(--green);display:block;}
+  .feedback.wrong-fb{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.25);color:var(--red);display:block;}
+  .feedback strong{display:block;margin-bottom:3px;}
+
+  .star-pop{position:fixed;font-size:26px;pointer-events:none;z-index:50;animation:starPop 1s ease forwards;}
+  @keyframes starPop{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0deg);}
+    20%{opacity:1;transform:translate(-50%,-50%) scale(1.2) rotate(10deg);}
+    100%{opacity:0;transform:translate(-50%,-180%) scale(.9) rotate(-10deg);}
+  }
+
+  .next-btn{display:none;width:100%;padding:15px;background:var(--accent);border:none;border-radius:12px;color:#fff;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .15s,transform .12s;letter-spacing:.02em;}
+  .next-btn:hover{opacity:.88;transform:translateY(-1px);}
+  .next-btn.visible{display:block;}
+
+  /* результаты теста */
+  .results-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:36px 28px;text-align:center;animation:fadeUp .4s ease;}
+  .results-icon{font-size:52px;margin-bottom:14px;}
+  .results-title{font-family:'Nunito',sans-serif;font-size:20px;font-weight:900;color:var(--text);margin-bottom:8px;}
+  .results-score{font-size:44px;font-family:'Nunito',sans-serif;font-weight:900;color:var(--gold);margin:18px 0;}
+  .results-score span{font-size:20px;color:var(--muted);}
+  .results-msg{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:24px;}
+  .stars-rating{font-size:26px;letter-spacing:6px;margin-bottom:22px;}
+  .stars-rating .star-on{color:var(--gold);}
+  .stars-rating .star-off{color:var(--border);}
+  .results-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
+  .stat-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;}
+  .stat-box .val{font-family:'Nunito',sans-serif;font-size:22px;font-weight:700;}
+  .stat-box .lbl{font-size:11px;color:var(--muted);margin-top:3px;}
+  .results-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .btn-back{display:inline-flex;align-items:center;gap:7px;padding:13px 26px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;color:var(--text);font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s;}
+  .btn-back:hover{border-color:var(--accent);background:rgba(59,130,246,.07);}
+
+  .made-by{text-align:center;font-size:10px;color:var(--muted);opacity:.6;margin-top:40px;padding-bottom:6px;letter-spacing:.02em;}
+
+  /* рейтинг игроков */
+  .rating-btn{border-color:rgba(255,201,77,.3);}
+  .rating-btn:hover{border-color:var(--gold);background:rgba(255,201,77,.08);}
+  .rating-total{background:linear-gradient(135deg,rgba(255,201,77,.15),rgba(255,201,77,.03));border:1px solid rgba(255,201,77,.3);border-radius:16px;padding:24px;text-align:center;margin-bottom:26px;}
+  .rating-total .rt-num{font-family:'Nunito',sans-serif;font-size:40px;font-weight:900;color:var(--gold);}
+  .rating-total .rt-lbl{font-size:12px;color:var(--muted);margin-top:4px;}
+  .rank-row{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:8px;}
+  .rank-row .rank-num{font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;color:var(--muted);min-width:30px;text-align:center;}
+  .rank-row.top1 .rank-num{font-size:19px;}
+  .rank-info{flex:1;min-width:0;}
+  .rank-topic{font-size:13px;font-weight:600;color:var(--text);}
+  .rank-date{font-size:11px;color:var(--muted);margin-top:2px;}
+  .rank-stars{font-size:13px;color:var(--gold);letter-spacing:1px;white-space:nowrap;}
+  .rank-score{font-size:12px;color:var(--muted);min-width:42px;text-align:right;flex-shrink:0;}
+  .rating-empty{text-align:center;color:var(--muted);font-size:13px;padding:36px 0;line-height:1.6;}
+
+  /* для большого экрана */
+  @media(min-width:860px){
+    main{max-width:880px;padding:44px 24px 90px;}
+    header{padding:18px 32px;}
+    .logo{font-size:18px;}
+    .header-sub{font-size:13px;}
+    .score-badge,.stars-badge{font-size:14px;padding:7px 16px;}
+    .header-menu-btn{font-size:13px;padding:8px 16px;}
+
+    .menu-title{font-size:32px;margin-bottom:10px;}
+    .menu-desc{font-size:15px;margin-bottom:40px;}
+    .menu-section-label{font-size:12px;margin-bottom:14px;}
+    .mode-grid{gap:18px;margin-bottom:32px;}
+    .mode-btn{padding:26px 20px;border-radius:16px;}
+    .mode-btn .micon{font-size:32px;margin-bottom:12px;}
+    .mode-btn .mname{font-size:15px;}
+    .mode-btn .mpts{font-size:12px;margin-top:7px;}
+    .ref-btn{padding:20px 24px;}
+    .ref-btn .ricon{font-size:30px;}
+    .ref-btn .rtext .rtitle{font-size:15px;}
+    .ref-btn .rtext .rdesc{font-size:13px;}
+
+    .question-card{padding:38px;}
+    .question-text{font-size:18px;}
+    .question-text .katex{font-size:19px;}
+    .answer-btn{padding:18px 22px;font-size:15px;}
+    .answer-btn .ans-text .katex{font-size:16px;}
+
+    .results-card{padding:48px 40px;}
+    .results-icon{font-size:64px;}
+    .results-title{font-size:24px;}
+    .results-score{font-size:54px;}
+    .stars-rating{font-size:34px;}
+
+    .rating-total{padding:30px;}
+    .rating-total .rt-num{font-size:48px;}
+    .rank-row{padding:16px 20px;}
+    .rank-topic{font-size:14px;}
+    .rank-stars{font-size:14px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">Математический тест</div>
+    <div class="header-sub" id="headerSub">Тест по математике</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="trophy-btn" id="trophyBtn" onclick="showRating()" title="Рейтинг">🏆 0</button>
+  <div class="score-badge" id="scoreDisplay" style="display:none">⭐ 0</div>
+  <button class="header-menu-btn" id="headerMenuBtn" style="display:none" onclick="goMenu()">← Меню</button>
+</header>
+
+<main>
+
+<!-- MENU -->
+<div id="screen-menu">
+  <div class="menu-title">Математический тест</div>
+  <div class="menu-desc">Степени, корни и показательные функции</div>
+
+  <div class="menu-section-label">Выберите тему</div>
+  <div class="mode-grid">
+    <div class="mode-btn" onclick="startMode(0)">
+      <div class="micon">⚡</div>
+      <div class="mname">Степени</div>
+      <div class="mpts">+10 очков</div>
+    </div>
+    <div class="mode-btn" onclick="startMode(1)">
+      <div class="micon">🌿</div>
+      <div class="mname">Корни</div>
+      <div class="mpts">+15 очков</div>
+    </div>
+    <div class="mode-btn" onclick="startMode(2)">
+      <div class="micon">📈</div>
+      <div class="mname">Показательные функции</div>
+      <div class="mpts">+20 очков</div>
+    </div>
+  </div>
+
+  <button class="ref-btn" onclick="showRef()">
+    <div class="ricon">📐</div>
+    <div class="rtext">
+      <div class="rtitle">Справочник формул</div>
+      <div class="rdesc">Все правила и формулы по темам</div>
+    </div>
+    <div class="rarrow">›</div>
+  </button>
+</div>
+
+<!-- REFERENCE -->
+<div id="screen-ref" style="display:none">
+  <button class="ref-back" onclick="show('screen-menu')">← Назад</button>
+  <div class="ref-title">📐 Справочник формул</div>
+
+  <div class="ref-block">
+    <div class="ref-block-title">⚡ Степени</div>
+    <div class="ref-row"><div class="ref-formula">\(a^n \cdot a^m = a^{n+m}\)</div><div class="ref-desc">Умножение степеней с одинаковым основанием — показатели складываются</div></div>
+    <div class="ref-row"><div class="ref-formula">\(\dfrac{a^n}{a^m} = a^{n-m}\)</div><div class="ref-desc">Деление степеней — показатели вычитаются</div></div>
+    <div class="ref-row"><div class="ref-formula">\((a^n)^m = a^{n \cdot m}\)</div><div class="ref-desc">Степень степени — показатели перемножаются</div></div>
+    <div class="ref-row"><div class="ref-formula">\((ab)^n = a^n b^n\)</div><div class="ref-desc">Степень произведения</div></div>
+    <div class="ref-row"><div class="ref-formula">\(a^0 = 1\)</div><div class="ref-desc">Нулевая степень (при \(a \neq 0\))</div></div>
+    <div class="ref-row"><div class="ref-formula">\(a^{-n} = \dfrac{1}{a^n}\)</div><div class="ref-desc">Отрицательный показатель — обратная величина</div></div>
+    <div class="ref-row"><div class="ref-formula">\(a^{m/n} = \sqrt[n]{a^m}\)</div><div class="ref-desc">Дробный показатель как корень</div></div>
+  </div>
+
+  <div class="ref-block">
+    <div class="ref-block-title">🌿 Корни</div>
+    <div class="ref-row"><div class="ref-formula">\(\sqrt{a \cdot b} = \sqrt{a}\cdot\sqrt{b}\)</div><div class="ref-desc">Корень произведения</div></div>
+    <div class="ref-row"><div class="ref-formula">\(\sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}\)</div><div class="ref-desc">Корень дроби</div></div>
+    <div class="ref-row"><div class="ref-formula">\((\sqrt{a})^2 = a\)</div><div class="ref-desc">Квадрат корня при \(a \geq 0\)</div></div>
+    <div class="ref-row"><div class="ref-formula">\(\sqrt{a^2} = |a|\)</div><div class="ref-desc">Корень из квадрата — модуль</div></div>
+    <div class="ref-row"><div class="ref-formula">\(\sqrt[n]{a} = a^{1/n}\)</div><div class="ref-desc">Корень n-й степени как степень</div></div>
+    <div class="ref-row"><div class="ref-formula">\(\sqrt[n]{a^m} = a^{m/n}\)</div><div class="ref-desc">Корень из степени</div></div>
+    <div class="ref-row"><div class="ref-formula">\((\sqrt{a}+\sqrt{b})(\sqrt{a}-\sqrt{b})=a-b\)</div><div class="ref-desc">Разность квадратов с корнями</div></div>
+  </div>
+
+  <div class="ref-block">
+    <div class="ref-block-title">📈 Показательные функции</div>
+    <div class="ref-row"><div class="ref-formula">\(y = a^x\)</div><div class="ref-desc">Вид функции, \(a > 0,\ a \neq 1\)</div></div>
+    <div class="ref-row"><div class="ref-formula">\(D = \mathbb{R},\ E = (0;+\infty)\)</div><div class="ref-desc">Область определения и значений</div></div>
+    <div class="ref-row"><div class="ref-formula">\(a > 1 \Rightarrow \uparrow\)</div><div class="ref-desc">При \(a > 1\) функция возрастает</div></div>
+    <div class="ref-row"><div class="ref-formula">\(0 < a < 1 \Rightarrow \downarrow\)</div><div class="ref-desc">При \(0 < a < 1\) функция убывает</div></div>
+    <div class="ref-row"><div class="ref-formula">\(a^x = a^y \Leftrightarrow x = y\)</div><div class="ref-desc">Равенство показательных выражений</div></div>
+    <div class="ref-row"><div class="ref-formula">\(a^x = b \Rightarrow x = \log_a b\)</div><div class="ref-desc">Связь с логарифмом</div></div>
+    <div class="ref-row"><div class="ref-formula">\(a^x > a^y,\ a>1 \Rightarrow x > y\)</div><div class="ref-desc">Неравенство при \(a > 1\) — знак сохраняется</div></div>
+    <div class="ref-row"><div class="ref-formula">\(a^x > a^y,\ 0{<}a{<}1 \Rightarrow x < y\)</div><div class="ref-desc">Неравенство при \(0{<}a{<}1\) — знак меняется</div></div>
+  </div>
+</div>
+
+<!-- RATING -->
+<div id="screen-rating" style="display:none">
+  <button class="ref-back" onclick="show('screen-menu')">← Назад</button>
+  <div class="ref-title">🏆 Рейтинг</div>
+
+  <div class="rating-total">
+    <div class="rt-num" id="ratingTotalNum">0</div>
+    <div class="rt-lbl">всего звёзд заработано</div>
+  </div>
+
+  <div class="menu-section-label">Лучшие попытки</div>
+  <div id="ratingList"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="screen-quiz" style="display:none">
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span id="progressText">Вопрос 1 из 15</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  </div>
+  <div class="topic-badge" id="topicBadge"></div>
+  <div class="question-card" id="questionCard">
+    <div class="question-number" id="questionNumber">Вопрос 1</div>
+    <div class="question-text" id="questionText"></div>
+  </div>
+  <div class="answers" id="answersGrid"></div>
+  <div class="feedback" id="feedback"></div>
+  <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Следующий вопрос →</button>
+</div>
+
+<!-- RESULTS -->
+<div id="screen-results" style="display:none">
+  <div class="results-card">
+    <div class="results-icon" id="resultsIcon">🏆</div>
+    <div class="results-title" id="resultsTitle"></div>
+    <div class="stars-rating" id="starsRating"></div>
+    <div class="results-score" id="resultsScore">0 <span>/ 15</span></div>
+    <div class="results-msg" id="resultsMsg"></div>
+    <div class="results-stats">
+      <div class="stat-box">
+        <div class="val" id="statCorrect" style="color:var(--green)">0</div>
+        <div class="lbl">Правильных</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="statPoints" style="color:var(--gold)">0</div>
+        <div class="lbl">Очков</div>
+      </div>
+    </div>
+    <div class="results-btns">
+      <button class="btn-back" onclick="goMenu()">← Назад к темам</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<div class="made-by">сделано бананом и ромашкой</div>
+
+
+<script>
+const MODES = [
+  { label: '⚡ Степени', pts: 10 },
+  { label: '🌿 Корни', pts: 15 },
+  { label: '📈 Показательные', pts: 20 },
+];
+
+// q - вопрос, c - правильный ответ, w - неправильные варианты (3 штуки)
+const QBANK = [
+  // степени
+  [
+    { q:'Вычислите: \\(2^5 \\cdot 2^3\\)', c:'\\(2^8 = 256\\)', w:['\\(2^{15} = 32768\\)','\\(2^2 = 4\\)','\\(64\\)'] },
+    { q:'Упростите: \\(\\dfrac{(5^3)^2}{5^4}\\)', c:'\\(5^2 = 25\\)', w:['\\(5^6\\)','\\(5^{-1}\\)','\\(5^{10}\\)'] },
+    { q:'Чему равно \\(3^{-4}\\)?', c:'\\(\\dfrac{1}{81}\\)', w:['\\(-81\\)','\\(\\dfrac{1}{12}\\)','\\(81\\)'] },
+    { q:'Упростите: \\((2a^3b)^4\\)', c:'\\(16a^{12}b^4\\)', w:['\\(8a^7b^5\\)','\\(2a^{12}b^4\\)','\\(16a^7b^4\\)'] },
+    { q:'Вычислите: \\((-2)^3 \\cdot (-2)^2\\)', c:'\\(-32\\)', w:['\\(32\\)','\\(-8\\)','\\(16\\)'] },
+    { q:'Упростите: \\(x^5 \\cdot x^{-3} \\cdot x^2\\)', c:'\\(x^4\\)', w:['\\(x^0 = 1\\)','\\(x^{10}\\)','\\(x^{-1}\\)'] },
+    { q:'Чему равно \\(\\left(\\dfrac{3}{4}\\right)^{-2}\\)?', c:'\\(\\dfrac{16}{9}\\)', w:['\\(\\dfrac{9}{16}\\)','\\(-\\dfrac{16}{9}\\)','\\(\\dfrac{6}{8}\\)'] },
+    { q:'Упростите: \\(\\dfrac{(a^2 b^{-1})^3}{a^3 b^{-2}}\\)', c:'\\(\\dfrac{a^3}{b}\\)', w:['\\(\\dfrac{a^6}{b^3}\\)','\\(a^5 b\\)','\\(a^3 b\\)'] },
+    { q:'Вычислите: \\(4^2 + 2^3 - 5^0\\)', c:'\\(23\\)', w:['\\(25\\)','\\(19\\)','\\(24\\)'] },
+    { q:'Упростите: \\((2x^2y^3)^3 \\cdot (xy)^{-1}\\)', c:'\\(8x^5y^8\\)', w:['\\(6x^5y^8\\)','\\(8x^6y^9\\)','\\(8x^5y^7\\)'] },
+    { q:'Найдите \\(x\\): \\(2^x \\cdot 4 = 128\\)', c:'\\(x = 5\\)', w:['\\(x = 4\\)','\\(x = 6\\)','\\(x = 7\\)'] },
+    { q:'Упростите: \\((m^3 n^{-2})^0 \\cdot m^2\\)', c:'\\(m^2\\)', w:['\\(0\\)','\\(m^2 n^{-2}\\)','\\(1\\)'] },
+    { q:'Вычислите: \\((2^3)^2 - (3^2)^2\\)', c:'\\(-17\\)', w:['\\(17\\)','\\(-1\\)','\\(81\\)'] },
+    { q:'Упростите: \\(\\dfrac{6^7}{6^2 \\cdot 6^3}\\)', c:'\\(6^2 = 36\\)', w:['\\(6^{12}\\)','\\(6^{-1}\\)','\\(6^4\\)'] },
+    { q:'Чему равно \\((0{,}1)^{-3}\\)?', c:'\\(1000\\)', w:['\\(0{,}001\\)','\\(100\\)','\\(-1000\\)'] },
+  ],
+    // корни
+  [
+    { q:'Упростите: \\(\\sqrt{72}\\)', c:'\\(6\\sqrt{2}\\)', w:['\\(8\\sqrt{3}\\)','\\(3\\sqrt{8}\\)','\\(4\\sqrt{3}\\)'] },
+    { q:'Вычислите: \\(\\sqrt[3]{-125}\\)', c:'\\(-5\\)', w:['\\(5\\)','\\(-25\\)','не существует'] },
+    { q:'Упростите: \\((\\sqrt{7}-\\sqrt{2})(\\sqrt{7}+\\sqrt{2})\\)', c:'\\(5\\)', w:['\\(\\sqrt{5}\\)','\\(9\\)','\\(\\sqrt{45}\\)'] },
+    { q:'Представьте в виде степени: \\(\\sqrt[5]{x^4}\\)', c:'\\(x^{4/5}\\)', w:['\\(x^{5/4}\\)','\\(x^{1/5}\\)','\\(4x^5\\)'] },
+    { q:'Вычислите: \\(\\sqrt{0{,}04}\\)', c:'\\(0{,}2\\)', w:['\\(0{,}02\\)','\\(0{,}4\\)','\\(0{,}004\\)'] },
+    { q:'Упростите: \\(\\sqrt{50} - \\sqrt{8} + \\sqrt{18}\\)', c:'\\(6\\sqrt{2}\\)', w:['\\(4\\sqrt{2}\\)','\\(8\\sqrt{2}\\)','\\(5\\sqrt{2}\\)'] },
+    { q:'Упростите: \\(\\sqrt[3]{8a^6b^3}\\)', c:'\\(2a^2b\\)', w:['\\(2a^3b\\)','\\(8a^2b\\)','\\(2a^2b^3\\)'] },
+    { q:'Вычислите: \\((\\sqrt[3]{4})^3\\)', c:'\\(4\\)', w:['\\(12\\)','\\(64\\)','\\(\\sqrt[3]{64}\\)'] },
+    { q:'Упростите: \\(\\sqrt{x^2+6x+9}\\)', c:'\\(|x+3|\\)', w:['\\(x+3\\)','\\(x^2+3\\)','\\(|x|+3\\)'] },
+    { q:'Вычислите: \\(\\sqrt{3} \\cdot \\sqrt{12}\\)', c:'\\(6\\)', w:['\\(3\\sqrt{4}\\)','\\(\\sqrt{15}\\)','\\(2\\sqrt{9}\\)'] },
+    { q:'Упростите: \\((2\\sqrt{3}+\\sqrt{12})^2\\)', c:'\\(48\\)', w:['\\(36\\)','\\(24\\)','\\(12\\sqrt{3}\\)'] },
+    { q:'Найдите: \\(\\sqrt[4]{81}\\)', c:'\\(3\\)', w:['\\(9\\)','\\(4\\)','\\(27\\)'] },
+    { q:'Упростите: \\(\\dfrac{\\sqrt{48}}{\\sqrt{3}}\\)', c:'\\(4\\)', w:['\\(4\\sqrt{3}\\)','\\(16\\)','\\(2\\sqrt{6}\\)'] },
+    { q:'Запишите \\(\\sqrt{2} \\cdot \\sqrt[3]{4}\\) как степень двойки', c:'\\(2^{5/3}\\)', w:['\\(2^{7/6}\\)','\\(2^{3/2}\\)','\\(2^{5/6}\\)'] },
+    { q:'Упростите: \\((\\sqrt{5}+1)(\\sqrt{5}-1)-(\\sqrt{3}+1)^2\\)', c:'\\(-2\\sqrt{3}-2\\)', w:['\\(-2\\sqrt{3}\\)','\\(2\\sqrt{3}\\)','\\(4-2\\sqrt{3}\\)'] },
+  ],
+    // показательные функции
+  [
+    { q:'Реши: \\(2^{x+1} = 32\\)', c:'\\(x = 4\\)', w:['\\(x = 5\\)','\\(x = 3\\)','\\(x = 6\\)'] },
+    { q:'Реши: \\(9^x = 27\\)', c:'\\(x = \\dfrac{3}{2}\\)', w:['\\(x = 3\\)','\\(x = 2\\)','\\(x = \\dfrac{1}{3}\\)'] },
+    { q:'При каких \\(x\\) функция \\(y = \\left(\\dfrac{2}{3}\\right)^x\\) убывает?', c:'При всех \\(x \\in \\mathbb{R}\\)', w:['\\(x > 0\\)','\\(x < 0\\)','\\(x > 1\\)'] },
+    { q:'Реши неравенство: \\(2^x < \\dfrac{1}{8}\\)', c:'\\(x < -3\\)', w:['\\(x > -3\\)','\\(x < 3\\)','\\(x > 3\\)'] },
+    { q:'Реши: \\(5^{2x-1} = 5^{x+3}\\)', c:'\\(x = 4\\)', w:['\\(x = 2\\)','\\(x = 1\\)','\\(x = -4\\)'] },
+    { q:'Область значений \\(y = 3^x - 5\\)', c:'\\(y > -5\\)', w:['\\(y \\geq -5\\)','\\(y > 0\\)','\\(y \\in \\mathbb{R}\\)'] },
+    { q:'Реши: \\(4^x \\cdot 8^x = 2^{15}\\)', c:'\\(x = 3\\)', w:['\\(x = 5\\)','\\(x = 4\\)','\\(x = \\dfrac{15}{7}\\)'] },
+    { q:'Реши неравенство: \\(\\left(\\dfrac{1}{4}\\right)^x > 8\\)', c:'\\(x < -\\dfrac{3}{2}\\)', w:['\\(x > \\dfrac{3}{2}\\)','\\(x < \\dfrac{3}{2}\\)','\\(x > -\\dfrac{3}{2}\\)'] },
+    { q:'Найди \\(x\\): \\(25^{x-1} = 5^{x+1}\\)', c:'\\(x = 3\\)', w:['\\(x = 1\\)','\\(x = 2\\)','\\(x = 5\\)'] },
+    { q:'Функция \\(y = a^x\\) проходит через \\((2;\\ 9)\\). Найди \\(a\\)', c:'\\(a = 3\\)', w:['\\(a = \\dfrac{9}{2}\\)','\\(a = 4{,}5\\)','\\(a = 9\\)'] },
+    { q:'Реши: \\(3^{x^2} = 3^{4x-4}\\)', c:'\\(x = 1\\) и \\(x = 3\\)', w:['\\(x = 2\\)','\\(x = 4\\)','\\(x = 0\\)'] },
+    { q:'При каком \\(a\\) функция \\(y = a^x\\) возрастает?', c:'\\(a > 1\\)', w:['\\(0 < a < 1\\)','\\(a < 0\\)','\\(a = 1\\)'] },
+    { q:'Реши: \\(2^{x+3} + 2^x = 72\\)', c:'\\(x = 3\\)', w:['\\(x = 4\\)','\\(x = 2\\)','\\(x = 6\\)'] },
+    { q:'Реши неравенство: \\(3^{2x} \\geq 81\\)', c:'\\(x \\geq 2\\)', w:['\\(x \\geq 4\\)','\\(x \\leq 2\\)','\\(x \\geq 1\\)'] },
+    { q:'Область определения \\(f(x) = \\sqrt{2^x - 16}\\)', c:'\\(x \\geq 4\\)', w:['\\(x > 4\\)','\\(x \\geq 16\\)','\\(x \\in \\mathbb{R}\\)'] },
+  ],
+];
+
+let mode=0, current=0, score=0, correctCount=0, answered=false, questions=[];
+let totalStars=0;
+let history=[];
+const STORE_KEY='mathquest_leaderboard';
+
+async function storageGet(key){
+  if(typeof window.storage!=='undefined'){
+    try{
+      const res=await window.storage.get(key, true);
+      return res ? res.value : null;
+    }catch(e){ return null; }
+  }
+  return localStorage.getItem(key);
+}
+
+async function storageSet(key, value){
+  if(typeof window.storage!=='undefined'){
+    try{ await window.storage.set(key, value, true); }catch(e){ console.error('Ошибка сохранения:', e); }
+  } else {
+    localStorage.setItem(key, value);
+  }
+}
+
+async function loadServerData(){
+  const raw=await storageGet(STORE_KEY);
+  if(raw){
+    try{
+      const data=JSON.parse(raw);
+      totalStars=data.totalStars||0;
+      history=data.history||[];
+    }catch(e){}
+  }
+  renderStarsTotal();
+}
+
+async function saveServerData(){
+  await storageSet(STORE_KEY, JSON.stringify({totalStars,history}));
+}
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function renderStarsTotal(){
+  document.getElementById('trophyBtn').textContent=`🏆 ${totalStars}`;
+}
+
+async function addStars(n){
+  // подтягиваем самые свежие данные перед обновлением
+  const raw=await storageGet(STORE_KEY);
+  if(raw){
+    try{
+      const data=JSON.parse(raw);
+      totalStars=data.totalStars||0;
+      history=data.history||[];
+    }catch(e){}
+  }
+  totalStars+=n;
+  renderStarsTotal();
+  await saveServerData();
+}
+
+async function saveAttempt(entry){
+  const raw=await storageGet(STORE_KEY);
+  if(raw){
+    try{
+      const data=JSON.parse(raw);
+      totalStars=data.totalStars||totalStars;
+      history=data.history||[];
+    }catch(e){}
+  }
+  history.push(entry);
+  if(history.length>100) history=history.slice(-100);
+  await saveServerData();
+}
+
+async function showRating(){
+  document.getElementById('ratingTotalNum').textContent='…';
+  document.getElementById('ratingList').innerHTML='<div class="rating-empty">Загрузка рейтинга…</div>';
+  show('screen-rating');
+  await loadServerData();
+  document.getElementById('ratingTotalNum').textContent=totalStars;
+  const list=document.getElementById('ratingList');
+  if(history.length===0){
+    list.innerHTML='<div class="rating-empty">Пока нет завершённых попыток.<br>Пройди тест, чтобы попасть в рейтинг!</div>';
+  } else {
+    const sorted=[...history].sort((a,b)=> b.stars-a.stars || b.score-a.score);
+    const medals=['🥇','🥈','🥉'];
+    list.innerHTML=sorted.slice(0,30).map((e,i)=>{
+      const starsHtml='★'.repeat(e.stars)+'☆'.repeat(5-e.stars);
+      return `<div class="rank-row ${i===0?'top1':''}">
+        <div class="rank-num">${i<3?medals[i]:'#'+(i+1)}</div>
+        <div class="rank-info">
+          <div class="rank-topic">${e.label}</div>
+          <div class="rank-date">${e.date}</div>
+        </div>
+        <div class="rank-stars">${starsHtml}</div>
+        <div class="rank-score">${e.correct}/${e.total}</div>
+      </div>`;
+    }).join('');
+  }
+}
+
+function popStar(originEl){
+  const rect=originEl.getBoundingClientRect();
+  const star=document.createElement('div');
+  star.className='star-pop';
+  star.textContent='⭐';
+  star.style.left=(rect.left+rect.width/2)+'px';
+  star.style.top=(rect.top+rect.height/2)+'px';
+  document.body.appendChild(star);
+  setTimeout(()=>star.remove(),1000);
+}
+
+function buildQuestions(m){
+  return shuffle(QBANK[m]).map(q=>{
+    const all=shuffle([{text:q.c,correct:true},...q.w.map(t=>({text:t,correct:false}))]);
+    return {q:q.q,answers:all};
+  });
+}
+
+function renderKatex(){
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{
+      delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],
+      throwOnError:false
+    });
+  }
+}
+
+function startMode(m){
+  mode=m; current=0; score=0; correctCount=0; answered=false;
+  questions=buildQuestions(m);
+  document.getElementById('headerSub').textContent=MODES[m].label;
+  document.getElementById('scoreDisplay').style.display='flex';
+  document.getElementById('scoreDisplay').textContent='⭐ 0';
+  document.getElementById('headerMenuBtn').style.display='flex';
+  document.getElementById('trophyBtn').style.display='none';
+  show('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  answered=false;
+  const q=questions[current], total=questions.length;
+  const pct=Math.round((current/total)*100);
+  document.getElementById('progressFill').style.width=pct+'%';
+  document.getElementById('progressText').textContent=`Вопрос ${current+1} из ${total}`;
+  document.getElementById('progressPct').textContent=pct+'%';
+  document.getElementById('topicBadge').textContent=MODES[mode].label;
+  document.getElementById('questionNumber').textContent=`Вопрос ${current+1}`;
+  document.getElementById('questionText').innerHTML=q.q;
+
+  const qc=document.getElementById('questionCard');
+  qc.style.animation='none'; void qc.offsetWidth; qc.style.animation='';
+
+  const letters=['А','Б','В','Г'];
+  document.getElementById('answersGrid').innerHTML=q.answers.map((a,i)=>
+    `<button class="answer-btn" onclick="choose(${i})">
+      <span class="letter">${letters[i]}</span>
+      <span class="ans-text">${a.text}</span>
+    </button>`
+  ).join('');
+
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').innerHTML='';
+  document.getElementById('nextBtn').classList.remove('visible');
+
+  setTimeout(renderKatex, 50);
+}
+
+function choose(idx){
+  if(answered)return;
+  answered=true;
+  const q=questions[current];
+  const btns=document.querySelectorAll('.answer-btn');
+  btns.forEach(b=>b.disabled=true);
+  const pts=MODES[mode].pts;
+  const fb=document.getElementById('feedback');
+  const correctIdx=q.answers.findIndex(a=>a.correct);
+
+  if(q.answers[idx].correct){
+    btns[idx].classList.add('correct');
+    score+=pts; correctCount++;
+    fb.className='feedback correct-fb';
+    fb.innerHTML=`<strong>✅ Верно! +${pts} очков</strong>`;
+    popStar(btns[idx]);
+    addStars(1);
+  } else {
+    btns[idx].classList.add('wrong');
+    btns[correctIdx].classList.add('correct');
+    fb.className='feedback wrong-fb';
+    fb.innerHTML=`<strong>❌ Неверно. Правильный ответ: ${q.answers[correctIdx].text}</strong>`;
+    setTimeout(renderKatex,50);
+  }
+  document.getElementById('scoreDisplay').textContent=`⭐ ${score}`;
+  document.getElementById('nextBtn').classList.add('visible');
+}
+
+function nextQuestion(){
+  current++;
+  if(current>=questions.length) showResults();
+  else renderQuestion();
+}
+
+function showResults(){
+  show('screen-results');
+  const total=questions.length;
+  const pct=Math.round((correctCount/total)*100);
+  let icon,title,msg;
+  if(pct>=90){icon='🏆';title='Отличный результат!';msg='Тема освоена на высшем уровне. Так держать!';}
+  else if(pct>=70){icon='🎯';title='Хороший результат!';msg='Молодец! Повтори задания, где допустил ошибки.';}
+  else if(pct>=50){icon='📚';title='Есть над чем поработать';msg='Повтори теорию по этой теме и попробуй ещё раз.';}
+  else{icon='💪';title='Не сдавайся!';msg='Загляни в справочник и возвращайся — всё получится!';}
+  document.getElementById('resultsIcon').textContent=icon;
+  document.getElementById('resultsTitle').textContent=title;
+
+  let starsEarned;
+  if(pct>=90)starsEarned=5;
+  else if(pct>=75)starsEarned=4;
+  else if(pct>=55)starsEarned=3;
+  else if(pct>=35)starsEarned=2;
+  else starsEarned=pct>0?1:0;
+  const starsHtml=Array.from({length:5},(_,i)=>
+    `<span class="${i<starsEarned?'star-on':'star-off'}">★</span>`
+  ).join('');
+  document.getElementById('starsRating').innerHTML=starsHtml;
+  if(starsEarned>0) addStars(starsEarned);
+
+  saveAttempt({
+    label: MODES[mode].label,
+    score, correct: correctCount, total, stars: starsEarned,
+    date: new Date().toLocaleDateString('ru-RU')
+  });
+
+  document.getElementById('resultsScore').innerHTML=`${correctCount} <span>/ ${total}</span>`;
+  document.getElementById('resultsMsg').textContent=msg;
+  document.getElementById('statCorrect').textContent=correctCount;
+  document.getElementById('statPoints').textContent=score;
+}
+
+function goMenu(){
+  document.getElementById('headerSub').textContent='Тест по математике';
+  document.getElementById('scoreDisplay').style.display='none';
+  document.getElementById('headerMenuBtn').style.display='none';
+  document.getElementById('trophyBtn').style.display='inline-block';
+  show('screen-menu');
+}
+
+function showRef(){
+  document.getElementById('headerMenuBtn').style.display='none';
+  show('screen-ref');
+  setTimeout(renderKatex,100);
+}
+
+function show(id){
+  ['screen-menu','screen-quiz','screen-results','screen-ref','screen-rating'].forEach(s=>{
+    document.getElementById(s).style.display=s===id?'block':'none';
+  });
+}
+
+loadServerData();
+
+// если открыто внутри Telegram — разворачиваем мини-апп на весь экран
+if(window.Telegram && window.Telegram.WebApp){
+  const tg=window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+}
+</script>
+</body>
+</html>
